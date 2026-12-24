@@ -1,0 +1,93 @@
+{
+  "project": "1M1B Quantum Computing Virtual Internship \u2014 Project 14: BB84 QKD",
+  "configuration": {
+    "n_qubits": 512,
+    "seed": 2026,
+    "security_threshold": 0.11
+  },
+  "benchmarks": [
+    {
+      "name": "Ideal channel (no Eve)",
+      "qber": 0.0,
+      "status": "SAFE",
+      "sifted_bits": 264,
+      "check_bits_removed": 66,
+      "final_key_bits": 198,
+      "bob_key_matches": true
+    },
+    {
+      "name": "Partial Eve (p=0.50)",
+      "qber": 0.16923076923076924,
+      "status": "ABORT / INTRUSION",
+      "sifted_bits": 260,
+      "check_bits_removed": 65,
+      "final_key_bits": 195,
+      "bob_key_matches": false
+    },
+    {
+      "name": "Full Eve (p=1.00)",
+      "qber": 0.22580645161290322,
+      "status": "ABORT / INTRUSION",
+      "sifted_bits": 248,
+      "check_bits_removed": 62,
+      "final_key_bits": 186,
+      "bob_key_matches": false
+    },
+    {
+      "name": "Noisy AerSimulator (no Eve)",
+      "qber": 0.043478260869565216,
+      "status": "SAFE",
+      "sifted_bits": 275,
+      "check_bits_removed": 69,
+      "final_key_bits": 206,
+      "bob_key_matches": false
+    },
+    {
+      "name": "Noisy + full Eve",
+      "qber": 0.31343283582089554,
+      "status": "ABORT / INTRUSION",
+      "sifted_bits": 267,
+      "check_bits_removed": 67,
+      "final_key_bits": 200,
+      "bob_key_matches": false
+    }
+  ],
+  "qber_sweep": [
+    {
+      "p_eve": 0.0,
+      "qber": 0.0
+    },
+    {
+      "p_eve": 0.25,
+      "qber": 0.0612878200155159
+    },
+    {
+      "p_eve": 0.5,
+      "qber": 0.14859742228961334
+    },
+    {
+      "p_eve": 0.75,
+      "qber": 0.18111455108359134
+    },
+    {
+      "p_eve": 1.0,
+      "qber": 0.25172149961744456
+    }
+  ],
+  "otp_demo": {
+    "plaintext": "BB84 secure demo",
+    "ciphertext_hex": "e4ccfccd8541d4741400ab79e9b9af26",
+    "decrypted_text": "BB84 secure demo",
+    "round_trip_success": true,
+    "executed": true
+  },
+  "artifacts": [
+    "qber_vs_eve.png",
+    "benchmark_summary.json"
+  ],
+  "notes": [
+    "Finite-size QBER estimates fluctuate around theoretical expectations.",
+    "The 11% threshold is an educational Shor-Preskill-style abort rule, not a complete finite-key security proof.",
+    "The OTP demo runs only when the sampled ideal key is safe and has enough remaining bits."
+  ]
+}
